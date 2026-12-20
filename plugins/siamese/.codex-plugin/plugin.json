@@ -1,0 +1,6 @@
+{
+  "name": "siamese",
+  "version": "1.0.2",
+  "description": "Compare solutions, challenge a plan and verify the exact Git change against the decision.",
+  "skills": "./skills/"
+}

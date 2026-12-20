@@ -1,0 +1,20 @@
+{
+  "ticket": "DEMO-7",
+  "scope": "Calcular el saldo final en centavos",
+  "required": {
+    "saldo": [
+      "python3",
+      "-B",
+      "prueba.py"
+    ]
+  },
+  "invocation": {
+    "version": 2,
+    "caller": "standalone",
+    "attempt": 1,
+    "limit": 1,
+    "criteria": [
+      "Calcular el saldo final en centavos"
+    ]
+  }
+}

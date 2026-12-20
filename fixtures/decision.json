@@ -1,0 +1,78 @@
+{
+  "ticket": "CASE-1",
+  "question": "How should a function handle repeated identifiers?",
+  "criteria": [
+    "Retain input order",
+    "Emit each identifier once"
+  ],
+  "options": [
+    "Append all items",
+    "Return a sorted set",
+    "Track first occurrences"
+  ],
+  "limit": 6,
+  "pairs": [
+    [
+      {
+        "session": "reader-a",
+        "model": "simulated",
+        "blind": true,
+        "lens": "Throughput",
+        "initial": "Keep every input item.",
+        "evidence": "A list preserves order.",
+        "challenges": "reader-b",
+        "objection": "Sorting a set changes input order.",
+        "response": "Repeated identifiers need a membership check.",
+        "revised": "Append only unseen items."
+      },
+      {
+        "session": "reader-b",
+        "model": "simulated",
+        "blind": true,
+        "lens": "Uniqueness",
+        "initial": "Convert all items to a set.",
+        "evidence": "Sets remove duplicates.",
+        "challenges": "reader-a",
+        "objection": "Appending every item keeps duplicates.",
+        "response": "A separate list preserves first occurrence.",
+        "revised": "Track seen identifiers alongside output."
+      }
+    ]
+  ],
+  "judge": {
+    "session": "third",
+    "blind": true,
+    "model": "simulated",
+    "initial": "Preserve the first occurrence of every identifier.",
+    "objection": "Sorted order can differ from input order.",
+    "evidence": "Input B,A,B should yield B,A.",
+    "reason": "A list and membership check satisfy both criteria.",
+    "comparison": {
+      "Append all items": {
+        "reason": "Repeats identifiers."
+      },
+      "Return a sorted set": {
+        "reason": "Reorders input."
+      },
+      "Track first occurrences": {
+        "reason": "Preserves order and removes duplicates."
+      }
+    }
+  },
+  "outcome": "recommended",
+  "choice": "Track first occurrences",
+  "checks": {
+    "Retain input order": {
+      "test": "order",
+      "expected": "Original order",
+      "rationale": "Inputs can arrive unsorted."
+    },
+    "Emit each identifier once": {
+      "test": "unique",
+      "expected": "One result per identifier",
+      "rationale": "Repeated inputs are valid."
+    }
+  },
+  "falsifier": "Two identical identifiers produce two results.",
+  "next": "Run the order and uniqueness checks."
+}

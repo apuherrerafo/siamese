@@ -1,0 +1,26 @@
+{
+  "name": "@apuherrerafo/siamese",
+  "version": "1.0.2",
+  "description": "Compare solutions, challenge a plan and verify the exact Git change against the decision.",
+  "license": "MIT",
+  "author": "apuherrerafo",
+  "bin": {
+    "siamese": "bin/siamese.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    ".agents",
+    ".claude-plugin",
+    "plugins",
+    "bin",
+    "examples",
+    "fixtures",
+    "tests",
+    "quickstart.py",
+    "docs",
+    "contract.schema.yaml",
+    "install.py"
+  ]
+}
